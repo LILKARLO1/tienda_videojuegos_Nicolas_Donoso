@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        {% if juego.imagen %}
+        <img src="{{ juego.imagen.url }}" class="img-fluid rounded" alt="{{ juego.nombre }}">
+        {% else %}
+        <div class="bg-light d-flex align-items-center justify-content-center rounded" style="height: 400px;">
+            <p class="text-muted">Sin imagen disponible</p>
+        </div>
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <h1>{{ juego.nombre }}</h1>
+        <p class="lead">{{ juego.descripcion }}</p>
+        
+        <div class="mb-3">
+            <strong class="fs-4 text-success">Precio: ${{ juego.precio }}</strong>
+        </div>
+        
+        <div class="mb-3">
+            <strong>Stock disponible: {{ juego.stock }}</strong>
+        </div>
+        
+        <div class="mb-3">
+            <strong>Categoría: 
+                {% if juego.categoria %}
+                    {{ juego.categoria.nombre }}
+                {% else %}
+                    Sin categoría
+                {% endif %}
+            </strong>
+        </div>
+        
+        <div class="mt-4">
+            <button class="btn btn-success btn-lg">🛒 Comprar ahora</button>
+            <a href="{% url 'home' %}" class="btn btn-outline-secondary">← Volver al inicio</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
